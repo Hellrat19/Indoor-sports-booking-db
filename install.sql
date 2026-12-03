@@ -6,3 +6,4 @@
 @@sql/00_drop_all.sql
 @@sql/01_parent_tables.sql
 @@sql/02_child_tables.sql
+@@sql/03_indexes.sql
