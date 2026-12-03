@@ -17,7 +17,7 @@ INSERT INTO sport (sport_name, max_players)
 VALUES ('Badminton', 4);
 
 INSERT INTO court (court_name, court_type, hourly_rate)
-VALUES ('Court 1', 'Hardwood', 40);
+VALUES ('Court 1', 'Wooden', 40);
 
 INSERT INTO equipment (sport_id, equipment_name, rental_fee, total_quantity)
 VALUES ((SELECT sport_id FROM sport WHERE sport_name = 'Badminton'),
