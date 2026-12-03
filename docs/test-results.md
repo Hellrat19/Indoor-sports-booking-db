@@ -11,8 +11,7 @@ A test **passes** when a valid row is accepted and a bad row is rejected with
 the expected error. An error is the good outcome for a bad row: it means the
 database protected itself.
 
-**Summary:** 6 test scripts recorded, 50 checks, 0 failures.
-The output of one more script (t06, sample data, 6 checks) is still to be recorded.
+**Summary:** 7 test scripts, 59 checks, 0 failures.
 
 ---
 
@@ -88,16 +87,24 @@ The output of one more script (t06, sample data, 6 checks) is still to be record
 
 ## t06 — Sample data (Part 6)
 
-*Output not recorded yet. Run `tests/t06_sample_data.sql` and fill in the Actual column.*
+Read-only: this script only queries the sample data loaded by `install.sql`.
 
 | # | What we checked | Expected | Actual | Pass |
 |---|---|---|---|---|
-| 1 | Rows per table | Plans 3, customers 12, memberships 7, sports 5, courts 6, equipment 7, court_sport 12, bookings 40, rentals 26, payments 31 | | |
-| 2 | Court fee: Chloe, Court A, 1.5 h at $40, Silver but Expired | 60 | | |
-| 3 | Court fee: Priya, Court C, 2 h at $45, Platinum 30% | 63 | | |
-| 4 | Court fee: Zara, Turf 2, 1 h at $55, Silver 10% and Gold 20% | 44 | | |
-| 5 | Bookings by status | Completed 26, Confirmed 11, Cancelled 3 | | |
-| 6 | Bookings on Court D (under Maintenance) | 0 | | |
+| 1 | Rows per table | Plans 3, customers 12, memberships 7, sports 5, courts 6, equipment 7, court_sport 12, bookings 40, rentals 26, payments 31 | Exactly those counts (10 rows) | ✅ |
+| 2 | Membership end dates set by the trigger (start + plan months) | 7 memberships, each ending one plan length after it starts | All 7 correct, e.g. Silver 10-APR-26 → 10-OCT-26, Gold 01-JUN-26 → 01-JUN-27, Platinum 15-AUG-26 → 15-AUG-27 | ✅ |
+| 3 | Court fee: Chloe, Court A, 1.5 h at $40, Silver but Expired | 60 (no discount) | 60 | ✅ |
+| 4 | Court fee: Priya, Court C, 2 h at $45, Platinum 30% | 63 | 63 | ✅ |
+| 5 | Court fee: Zara, Turf 2, 1 h at $55, Silver 10% and Gold 20% | 44 (higher discount wins) | 44 | ✅ |
+| 6 | Bookings by status | Completed 26, Confirmed 11, Cancelled 3 | Completed 26, Confirmed 11, Cancelled 3 | ✅ |
+| 7 | Bookings by sport | Badminton most popular | Badminton 19, Soccer 7, Pickleball 6, Basketball 4, Volleyball 4 | ✅ |
+| 8 | Bookings on Court D (under Maintenance) | 0 | 0 | ✅ |
+| 9 | Bookings that still owe money (`booking_balance` > 0) | Some unpaid and part-paid bookings | 17 bookings, from 125 (booking 8, Ethan Moreau) down to 20 (booking 38, Liam Okafor) | ✅ |
+
+> Check 7 counts every booking, so Badminton shows 19 here and 18 in
+> `vw_sport_popularity` (t07), which leaves out the cancelled one.
+> Check 9 includes booking 2 (Chloe, Court A, 2026-09-06) owing 60, the same
+> balance worked out by hand in t07 check 6.
 
 ## t07 — Report views (Part 7)
 
