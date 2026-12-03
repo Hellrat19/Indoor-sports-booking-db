@@ -1,14 +1,15 @@
 # Build roadmap
 
-This file splits the build of the Indoor Sports Facility Booking System into ten parts (0 to 9). Each part adds a few files, has a test you can run, and ends with one commit. The design comes from our mid-term report: its tables, constraints, assumptions, trigger rules 1 to 6, indexes and planned views. If this file and the report ever disagree, the report wins.
+This file splits the build of the Indoor Sports Facility Booking System into eight parts (0 to 7). Each part adds a few files, has a test you can run, and ends with one commit. The design comes from our mid-term report: its tables, constraints, assumptions, trigger rules 1 to 6, indexes and planned views. If this file and the report ever disagree, the report wins.
 
 ## Changes from the original plan
 
-This file now describes what was actually built. Three things changed along the way:
+This file now describes what was actually built. Four things changed along the way:
 
 - **Part 5 is a function and a procedure.** The original Part 5 was compound triggers for rule 1 (no double booking) and rule 5 (equipment stock). Those were not built. Part 5 became `booking_balance` (function) and `cancel_booking` (procedure) instead, in `sql/05_function_procedure.sql`.
 - **Files 06 and 07 were renumbered.** `05_triggers_compound.sql` no longer exists, so 05 is now the function and procedure and the sample data and views stay at 06 and 07. Tests are numbered to match the parts: `t01` to `t07`.
 - **The court availability query was skipped.** Part 7 has the six views only, and there is no `queries/` folder.
+- **Parts 8 and 9 were removed.** The plan ended with a separate break-it test script (Part 8) and a final rebuild-and-finish step (Part 9). Instead, each part has its own test, and the results are recorded in `docs/test-results.md` as the parts are built.
 
 Rules 1 and 5 and the availability query are listed as future work in the README and in `docs/test-results.md`.
 
@@ -165,26 +166,6 @@ You learn:
 Done when: you work out one booking's balance by hand (court fee plus rentals minus Paid payments) and vw_booking_balance agrees, and Pending and Refunded payments are left out of vw_monthly_revenue.
 
 Commit: `Add management report views`
-
-## Part 8: Tests and recorded results
-
-Files: `docs/test-results.md`
-
-Instead of one separate break-it script, every part has its own test (`tests/t01` to `t07`) that tries valid rows and rows that should fail. Part 8 collects their results in one place.
-
-You learn: negative testing (an error is the right outcome for a bad row), and recording expected against actual results.
-
-Done when: `docs/test-results.md` lists, for every test, what was tried, the expected result and the actual Oracle output, with no failures, and lists the rules that were not built.
-
-Commit: `Add recorded test results`
-
-## Part 9: One-step rebuild and finish
-
-Files: final `install.sql`, finished `README.md` and this roadmap updated to match what was built.
-
-Done when: `install.sql` runs on the schema with no errors (drop, 10 tables, 7 indexes, 4 triggers, the function and procedure, the sample data ending in `Commit complete.`, and 6 views), and then `t01` to `t07`, run in order, give the results recorded in `docs/test-results.md`.
-
-Commit: `Finish README and roadmap`
 
 ## Before the repo goes public
 

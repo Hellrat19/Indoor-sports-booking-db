@@ -16,8 +16,6 @@ Built by Argo Dhali, Michael Ezeobidi, Fayokunmi Olowomakan and David Pelemo.
 - [x] Part 5: function and procedure
 - [x] Part 6: sample data
 - [x] Part 7: report views
-- [x] Part 8: tests and recorded results
-- [x] Part 9: one-step rebuild and finish
 
 What each part builds and how it was tested is in [ROADMAP.md](ROADMAP.md). The recorded test results are in [docs/test-results.md](docs/test-results.md).
 
